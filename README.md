@@ -19,6 +19,17 @@ We excluded entries without a valid mark, such as unfinished races and foul jump
 
 School transfers and changes in name spelling made some athletes' records harder to match. Outdoor eligibility year can differ from the class year reported in the source. The 100H model data received a more detailed review, and all four event models excluded cases where athlete identity or eligibility year could not be resolved. Some records lack wind readings or round information. We kept wind-assisted marks in the main analysis and used a sensitivity check to see how unusual marks, including a 32.80-second 100H result, affected the models. Coverage is especially limited in 2020, when the ACC, Big 12, and SEC annual files contain no results and the Big Ten file contains four rows. The 2026 files reflect the results available at the time of collection.
 
+The descriptive summaries below contain 3,081 athlete-event-season records, including 22 marks with unknown reported class. The regression samples contain 3,051 records across the four events. The regression preparation uses outdoor eligibility year and requires a usable athlete identity so repeat seasons can be linked. Reported class and outdoor eligibility year can differ, so the class averages in the descriptive tables and the eligibility-year estimates in the Results answer different questions.
+
+| Event | Season best selected | Athlete-season records in each regression |
+| --- | --- | ---: |
+| 100-meter hurdles | Fastest recorded outdoor time | 705 |
+| 400-meter hurdles | Fastest recorded outdoor time | 501 |
+| 400 meters | Fastest recorded outdoor time | 984 |
+| Long jump | Farthest recorded outdoor jump | 861 |
+
+An athlete can contribute a separate row in each season and event they compete in. The event totals therefore count performances at the athlete-season level. The best mark also depends on how many meets and results were available for that athlete and season.
+
 ## Season-best summaries and plots
 
 Each count represents one athlete's best recorded mark in one event and season. We used the class and conference attached to the selected mark. An athlete can contribute to the table in multiple seasons or events. The descriptive summaries include valid marks from flagged older records, and 22 marks have an unknown class year.
@@ -169,6 +180,12 @@ The biggest change was in the 100-meter hurdles. After the most extreme marks we
 | Long jump | 11 | +0.211 → +0.195 m | +3.70% → +3.36% |
 
 The estimated Year 4 differences got smaller in all four events after the refits. Both regressions still estimated faster Year 4 season bests for the three running events and longer Year 4 season bests for long jump. The 400-meter estimates changed the least. Overall, the log scale improved Q–Q alignment for the three running events, especially the 100-meter hurdles, and the original scale had better alignment for long jump.
+
+## Conclusion
+
+Among athletes in the sampled programs, later outdoor eligibility years were associated with faster race times and longer jumps. The Year 4 advantage appeared in all four events on both modeling scales and remained after the flagged results were removed. The size of that advantage depended on which observations were included, especially in the 100-meter hurdles. The log scale gave closer overall Q–Q alignment in the three running events, while the original scale gave closer alignment in long jump.
+
+We interpret these estimates as group-level differences in recorded season bests. Athletes can follow different paths, and the models cannot establish whether advancing an eligibility year caused a change in performance. The sample represents 20 selected programs, coverage varies by season, and some athlete identities and eligibility years still need verification. Our clearest finding is the direction of the Year 4 difference across all four events. The exact size of that difference deserves more caution, particularly in the hurdles, where unusually large residuals remained visible even after changing the model scale.
 
 ## Appendix
 
