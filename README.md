@@ -75,23 +75,30 @@ The analysis uses the [100H](data/processed/by_event/100H_2016_2026.csv), [400H]
 ## Methods
 
 ZZZ What is our goal here.  That is, why are we modelling these data? Explain that to your reader ZZZ
-We fit the models ZZZ which models ZZZ separately for each event. Each model observation was an athlete’s best recorded performance in one outdoor season. For the running events, that was the fastest valid time in seconds. For long jump, it was the longest valid distance in meters. We used the 705 reviewed athlete-season results for the 100-meter hurdles. The other event samples contained 501 athlete-seasons for the 400-meter hurdles, 984 for the 400 meters, and 861 for long jump. We reused reviewed athlete identities and eligibility years where available. For the other records, we used the reported year when it was usable and excluded athlete-seasons where the eligibility year could not be resolved. The results for those events are preliminary because the remaining name matches and eligibility years have not all been verified against rosters.
+We fit the models ZZZ which models ZZZ separately for each event. Each model observation was an athlete’s best recorded performance in one outdoor season ZZZ for that event ZZZ. For the running events, that was the fastest valid time in seconds. For long jump, it was the longest valid distance in meters. We used the 705 reviewed athlete-season results for the 100-meter hurdles. The other event samples contained 501 athlete-seasons for the 400-meter hurdles, 984 for the 400 meters, and 861 for long jump. ZZZZ not sure what the next sentence means ZZZ We reused reviewed athlete identities and eligibility years where available. For the other records, we used the reported year when it was usable and excluded athlete-seasons where the eligibility year could not be resolved. The results for those events are preliminary because the remaining name matches and eligibility years have not all been verified against rosters.
+ZZZ can we do that verification ZZZ.
 
-We used outdoor eligibility year as a categorical predictor, with first-year eligibility as the reference. Each regression estimated a separate difference for Years 2, 3, and 4 compared with Year 1. This let the size of the difference vary by year. Each regression also included an athlete-specific random intercept, which lets athletes have different underlying performance levels and accounts for observations from the same athlete being related. We used a common set of eligibility-year differences within each event. The models did not estimate a separate progression for each athlete or adjust for school, conference, wind, or calendar season.
+ZZZ I think you need to add more here about the different models that we tried ZZZ
+
+We used outdoor eligibility year as a categorical predictor, with first-year eligibility as the reference. Each regression estimated a separate difference for Years 2, 3, and 4 compared with Year 1. This let the size of the difference vary by year. Each regression also included an athlete-specific random intercept, which lets athletes have different underlying performance levels and accounts for observations from the same athlete being related. We used a common set of eligibility-year differences within each event. The models did not estimate a separate progression for each athlete or adjust for school, conference, wind, or calendar season.  
 
 | Approach | How it works | What it tells us |
 | --- | --- | --- |
 | Original-scale mixed-effects regression | Fits season-best time in seconds or distance in meters. The year indicators and athlete random intercept are added directly on that scale. | Each year coefficient is the estimated difference from Year 1 in seconds or meters. For example, −0.55 seconds means a faster time in a running event. |
 | Log-scale mixed-effects regression | Fits the natural logarithm of the same season best with the same year indicators and athlete random intercept. We convert a year coefficient `b` to a percent difference using `100 × (exp(b) − 1)`. | The year coefficients describe proportional differences. For example, −3.61% in a running event means the estimated time is 3.61% lower. |
 
-Both models used maximum likelihood to estimate the eligibility-year coefficients, between-athlete variance, and residual variance. In the equation below, the response is either the season best or its natural logarithm. Each year indicator is 1 for its named year and 0 otherwise.
+ZZZ What is a mixed-effects regression?  If you don't know, then you should not be using it.   ZZZ
+
+Both models used maximum likelihood ZZZ Replace maximum likelihood with Ordinary least Squares ZZZ to estimate the eligibility-year coefficients, between-athlete variance, and residual variance. In the equation below, the response is either the season best or its natural logarithm. Each year indicator is 1 for its named year and 0 otherwise.
 
 ```text
 response = intercept + b2 × Year2 + b3 × Year3 + b4 × Year4
            + athlete random intercept + residual
 ```
 
-The intercept describes Year 1 on the fitted scale for an athlete with a random intercept of zero. An athlete’s estimated adjustment is shared across their seasons. Athletes with fewer observations generally have adjustments closer to zero because the model has less information about their usual level. In the log model, the residual is the log of the ratio of the observed mark to the exponentiated fitted value. A log residual of zero means those values agree. We exponentiated the year contrasts to interpret them as percent differences in time or distance, and exponentiated the ends of the log-scale confidence intervals before converting them to percentages.
+The intercept describes Year 1 on the fitted scale for an athlete with a random intercept of zero. ZZZ which athletes have a random intercept of zero ZZZ  An athlete’s estimated adjustment is shared across their seasons. Athletes with fewer observations generally have adjustments closer to zero because the model has less information about their usual level. In the log model, the residual is the log of the ratio of the observed time or distance to the exponentiated fitted value. A log residual of zero means those values agree. We exponentiated the year contrasts ZZZ do you know what a contrast is ZZZ to interpret them as percent differences in time or distance, and exponentiated the ends of the log-scale confidence intervals before converting them to percentages.
+
+
 
 ### Three model diagnostics
 
@@ -111,6 +118,8 @@ The full-sample models include unusual recorded performances. To see how those m
 
 ### Estimated differences by outdoor eligibility year
 
+ZZZ This section needs more introduction and more model results.  Specifically, summaries of the model performance and the coefficients.  ZZZ
+
 Each cell compares the listed eligibility year with Year 1. Negative values mean lower, faster times in the running events. Positive values mean longer jumps. The last column shows the approximate 95% confidence interval for the Year 4 difference from Year 1.
 
 | Event | Regression | Year 2 vs. 1 | Year 3 vs. 1 | Year 4 vs. 1 | Approx. 95% interval for Year 4 |
@@ -125,6 +134,9 @@ Each cell compares the listed eligibility year with Year 1. Negative values mean
 | Long jump | Log scale | +1.77% | +3.04% | +3.70% | +2.67% to +4.75% |
 
 Both regressions estimated better season bests in Year 4 than in Year 1 for each event. In the hurdles, the fitted differences grew across the eligibility-year categories. In the 400 meters, Years 3 and 4 had almost the same estimated difference from Year 1, so most of the modeled difference appeared by Year 3. In long jump, the original-scale model estimated a Year 4 advantage of about 21 centimeters. These are average associations in the observed athletes. Individual progression can vary, and the models do not identify the cause of the differences.
+
+
+ZZZ From our discussion, we said that we would only mention the diagnostics if something was problematic.ZZZ
 
 ### What the three diagnostics showed
 
