@@ -1,11 +1,12 @@
 # College Track Performances
 
-We examined how women's outdoor college track and field performances changed across athletes' years in college and whether season-best performances differed by outdoor eligibility year. We collected available results from 2016 through 2026 for the 100-meter hurdles (100H), 400-meter hurdles (400H), 400 meters (400m), and long jump.
+We examined how women’s outdoor track and field performance varied across athletes’ college years at 20 universities from 2016 through 2026. We focused on the 100-meter hurdles (100H), 400-meter hurdles (400H), 400 meters (400m), and long jump. We summarized season bests by reported class and used regression to estimate how season bests differed across outdoor eligibility years. We also tested whether eligibility year helped predict a returning athlete’s next recorded season best.
 
 ## Data and school selection
 
-We sampled five schools from each of four conferences: the ACC, Big Ten, Big 12, and SEC. ZZZ Why did we use these five schools, why did we choose those conferences ZZZ.  The conferences gave us a way to identify schools and capture performances from some of the top athletes in the four events. Our analysis focuses on how athletes progressed across their college years. The sample was limited to 20 schools, so programs such as Michigan, Wisconsin, and Texas fell outside its ZZZ our ZZZ scope. The project records do not document a school-by-school ranking or the reasons for selecting particular programs over others. Conference labels follow the project's school assignments, which can differ from historical conference membership.
+We used the ACC, Big Ten, Big 12, and SEC as four groups of Division I universities, with five universities in each group to keep the collection manageable and give the groups equal representation by school. The [school list](#school-selection) shows the 20 universities and where each group’s annual files are stored. The project records list the schools selected for collection but give no ranking or school-by-school selection criteria. We treat this as a selected sample of universities. The conference labels follow project assignments and can differ from historical membership.
 
+<a id="school-selection"></a>
 | Conference | Selected schools | Annual file |
 | --- | --- | --- |
 | ACC | Clemson, Duke, Florida State, Stanford, Virginia | `data/processed/acc_YYYY.csv` |
@@ -13,30 +14,22 @@ We sampled five schools from each of four conferences: the ACC, Big Ten, Big 12,
 | Big 12 | Arizona, Baylor, BYU, Iowa State, Texas Tech | `data/processed/big12_YYYY.csv` |
 | SEC | Alabama, Florida, Georgia, Kentucky, South Carolina | `data/processed/sec_YYYY.csv` |
 
-We used the Track & Field Results Reporting System (TFRRS) to look up performances by school, season, and event. When available, we recorded the athlete's name, school, meet, date, performance, class year, and wind reading. The [raw files](data/raw/) contain school-by-year results where available. The [processed files](data/processed/) combine results by conference and year and include the [ACC audit](data/processed/acc_2016_2026_audit.csv) and [SEC audit](data/processed/sec_2016_2026_audit.csv). 
-ZZZ What happened to these that were flagged for review.  What sort of review ZZZ.  We kept older sourced ACC and SEC records that we could not match to the listings and flagged them for review.
+We collected results from the [Track & Field Results Reporting System (TFRRS)](https://www.tfrrs.org/) by school, season, and event. The [raw files](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/raw) contain school-by-year records where available. The [processed files](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/processed) combine records by conference and year, with separate event files under [by_event](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/processed/by_event).
 
-We excluded entries without a valid mark, such as unfinished races and foul jumps. We checked known name variations and transfers to connect results across seasons. For each athlete, event, and outdoor season, we selected the fastest recorded race time or the longest recorded jump. These season bests depend on the results available in our files.  ZZZ That is, it is possible that .... ZZZ
+The ACC and SEC audits compared previously sourced records with the rebuilt TFRRS files using athlete, school, event, and meet details. Older entries without a source link were omitted. Previously sourced entries without a match were kept and labeled `legacy_source_needs_review`. These records could contribute a season best if their mark was valid. The flag identifies records whose athlete, meet, date, and mark still need confirmation against the linked result or an official meet result. The annual reports record the number of matches, retained entries, and omitted entries. [ACC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/acc_2016_2026_audit.csv) and [SEC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/sec_2016_2026_audit.csv).
 
-School transfers and changes in name spelling made some athletes' records harder to match. ZZZ How did we deal with this? ZZZ Outdoor eligibility year can differ from the class year reported in the source. The 100H model data received a more detailed review, ZZZ why did the 100H receive a more detailed review?  Does the reader need to know that?  Should they worry about the results of the other events ZZZ and all four event models excluded cases where athlete identity or eligibility year could not be resolved. Some records lack wind readings or round information. We kept wind-assisted marks in the main analysis and used a sensitivity check to see how unusual marks, including a 32.80-second 100H result,ZZZ not sure the 100H results is needs to be mentioned here ZZZ affected the models. Coverage is especially limited in 2020, when the ACC, Big 12, and SEC annual files contain no results and the Big Ten file contains four rows. ZZZ Why did that happen in 2020 ZZZ The 2026 files reflect the results available at the time of collection.
+We excluded results without a valid time or distance, including unfinished races and foul jumps. We then selected the fastest recorded race or farthest recorded jump for each athlete, event, and outdoor season. We retained wind-assisted marks. Some wind and round information was missing. An athlete could have a faster race or longer jump at a meet missing from our files, so a season best here is the best mark we observed.
 
-The descriptive summaries below contain 3,081 athlete-event-season records, including 22 marks with unknown reported class. ZZZ Need to introduce the fact that you're going to do a regression before jumping into details about it. ZZZ The regression samples ZZZ don't think these are the regression samples but the complete datasetsZZZ contain 3,051 records across the four events. The regression preparation uses outdoor eligibility year and requires a usable athlete identity so repeat seasons can be linked. Reported class and outdoor eligibility year can differ, so the class averages in the descriptive tables and the eligibility-year estimates in the Results answer different questions.
+Coverage was especially sparse in 2020. The NCAA canceled its remaining winter and spring championships in March 2020 during the COVID-19 pandemic, and conferences suspended spring competition. In our annual files, the ACC, Big 12, and SEC had no 2020 results and the Big Ten had two marks, both from USC at the March 7 Beach Opener. The 2026 files reflect the results available when we collected the data. [NCAA Board of Governors report](https://ncaaorg.s3.amazonaws.com/committees/d2/mc_mgmt/Apr2020D2MC_Agenda.pdf).
 
-| Event | Season best selected | Athlete-season records in each regression |
-| --- | --- | ---: |
-| 100-meter hurdles | Fastest recorded outdoor time | 705 |
-| 400-meter hurdles | Fastest recorded outdoor time | 501 |
-| 400 meters | Fastest recorded outdoor time | 984 |
-| Long jump | Farthest recorded outdoor jump | 861 |
+## Season-best counts, averages, and plots
 
-An athlete can contribute a separate row in each season and event they compete in. The event totals therefore count performances at the athlete-season level. The best mark also depends on how many meets and results were available for that athlete and season.
+[Table 1](#event-counts) counts athlete-event-season marks by conference group and the reported class attached to each mark. The Big 12 contributed the most marks (889) and the SEC the fewest (641). First-year marks were the largest class group overall (923), and 22 marks had an unknown reported class. A single athlete can contribute marks in multiple events or seasons. Counts reflect participation and the results we collected.
 
-## Season-best summaries and plots
-
-Each count represents one athlete's best recorded mark in one event and season. We used the class and conference attached to the selected mark. An athlete can contribute to the table in multiple seasons or events. The descriptive summaries include valid marks from flagged older records, and 22 marks have an unknown class year.
-
-ZZZ Need to label the tables below as counts and averages ZZZ.  
 <a id="event-counts"></a>
+
+**Table 1. Counts of recorded season bests by conference group and reported class**
+
 | Conference | First-year | Sophomore | Junior | Senior | Unknown | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ACC | 199 | 201 | 185 | 171 | 4 | 760 |
@@ -45,8 +38,12 @@ ZZZ Need to label the tables below as counts and averages ZZZ.
 | SEC | 210 | 145 | 164 | 122 | 0 | 641 |
 | **Total** | **923** | **777** | **742** | **617** | **22** | **3,081** |
 
+[Table 2](#event-averages) shows the average season best by reported class. Average times were faster in each successive class for all three running events. The average long jump rose from 5.71 meters for first-year athletes to 6.00 meters for seniors. The athletes represented in each class can differ, so these are group averages. The descriptive tables and figures summarize the original collection by reported class or recorded season. The regression uses eligibility year and applies the exclusions described in Methods.
 
 <a id="event-averages"></a>
+
+**Table 2. Average recorded season bests by reported class**
+
 | Reported class | 100H (s) | 400H (s) | 400m (s) | Long jump (m) |
 | --- | ---: | ---: | ---: | ---: |
 | First-year | 14.24 | 61.53 | 56.05 | 5.71 |
@@ -54,173 +51,215 @@ ZZZ Need to label the tables below as counts and averages ZZZ.
 | Junior | 13.90 | 59.83 | 54.82 | 5.94 |
 | Senior | 13.70 | 58.96 | 54.65 | 6.00 |
 
-ZZZ Comment on the counts table.  Never include a table or a figure/graph without mentioning it in the text ZZZ
-The average season best was faster in each successive reported class for all three running events, see [Table 2](#event-averages) . In long jump, the average rose from 5.71 meters for first-year athletes to 6.00 meters for seniors. The athletes represented in each class can differ, so these averages describe the marks we collected for each class. The plots below show how individual athletes' season bests changed.
+Each dot in Figures 1–4 shows an athlete’s best recorded mark for one event and season. Year 1 is the earliest outdoor season recorded for that athlete across the four events. A line connects consecutive seasons for the same athlete within the same event, and a gap indicates a season without a recorded mark for that event. The color follows the conference group of the athlete’s first plotted mark in that event. Downward lines indicate faster races, and upward lines indicate longer jumps.
 
+[Figure 1](#fig-100h) shows many 100H performances clustered around 13–15 seconds, with lines moving in both directions. The y-axis is limited to 12–17 seconds to make the main cluster readable. Marks outside that range are beyond the visible panel.
 
-![100-meter hurdles athlete season bests](figures/100h_season_bests.png){#fig-100H}
+<a id="fig-100h"></a>
 
-![400-meter hurdles athlete season bests](figures/400h_season_bests.png){#fig-400H}
+![100-meter hurdles athlete season bests](figures/100h_season_bests.png)
 
-![400-meter athlete season bests](figures/400m_season_bests.png){#fig-400M}
+*Figure 1. Recorded 100-meter hurdles season bests by athlete.*
 
-![Long jump athlete season bests](figures/long_jump_season_bests.png){#fig-longjump}
+[Figure 2](#fig-400h) shows several athletes moving from above 65 seconds toward the cluster around 60 seconds. Other athletes’ times increase between recorded seasons.
 
-Each dot in the above figures shows one season best. Year 1 is the earliest outdoor season we recorded for that athlete across the four events. Lines connect consecutive seasons in the same event ZZZ for the same athlete ZZZ, and gaps show seasons without a recorded mark for that event. An athlete keeps the color of the conference attached to their first plotted mark in that event. Downward lines show faster running times, and upward lines show longer jumps. The 100H plot ZZZ, @fig-100H, ZZZ displays 12–17 seconds. Four season bests fall outside that range and are included in the tables ZZZ not sure that
-this makes sense to me ZZZ.  ZZZ Spend at least one sentence noting the patterns in these graphs and reference the figure you are describing with @fit-ZZZ.  
+<a id="fig-400h"></a>
 
-ZZZ the paragraph below does not seem necessary anymore ZZZ
-The analysis uses the [100H](data/processed/by_event/100H_2016_2026.csv), [400H](data/processed/by_event/400H_2016_2026.csv), [400m](data/processed/by_event/400m_2016_2026.csv), and [long jump](data/processed/by_event/long_jump_2016_2026.csv) files. We use athlete, event, and season to identify each season best. School, conference, and reported class describe the records. In the [regression notebook](All_events_regression_model_checks-2-2.ipynb), the outcome is season-best time or distance, modeled on both the original and log scales. Outdoor eligibility year is the predictor, and athlete identity accounts for repeated observations of the same athlete.
+![400-meter hurdles athlete season bests](figures/400h_season_bests.png)
+
+*Figure 2. Recorded 400-meter hurdles season bests by athlete.*
+
+In [Figure 3](#fig-400m), most 400-meter marks fall between roughly 50 and 60 seconds. Many paths are flat or slope downward, and a few move sharply upward.
+
+<a id="fig-400m"></a>
+
+![400-meter athlete season bests](figures/400m_season_bests.png)
+
+*Figure 3. Recorded 400-meter season bests by athlete.*
+
+In [Figure 4](#fig-longjump), many long jumps cluster around 5.5–6.5 meters. Several athletes jump farther across the first few recorded seasons, while other paths remain flat or decline. Later years in all four plots have fewer observations.
+
+<a id="fig-longjump"></a>
+
+![Long jump athlete season bests](figures/long_jump_season_bests.png)
+
+*Figure 4. Recorded long jump season bests by athlete.*
 
 ## Methods
 
-ZZZ What is our goal here.  That is, why are we modelling these data? Explain that to your reader ZZZ
-We fit the models ZZZ which models ZZZ separately for each event. Each model observation was an athlete’s best recorded performance in one outdoor season ZZZ for that event ZZZ. For the running events, that was the fastest valid time in seconds. For long jump, it was the longest valid distance in meters. We used the 705 reviewed athlete-season results for the 100-meter hurdles. The other event samples contained 501 athlete-seasons for the 400-meter hurdles, 984 for the 400 meters, and 861 for long jump. ZZZZ not sure what the next sentence means ZZZ We reused reviewed athlete identities and eligibility years where available. For the other records, we used the reported year when it was usable and excluded athlete-seasons where the eligibility year could not be resolved. The results for those events are preliminary because the remaining name matches and eligibility years have not all been verified against rosters.
-ZZZ can we do that verification ZZZ.
+### Preparing the regression data
 
-ZZZ I think you need to add more here about the different models that we tried ZZZ
+We modeled season bests to estimate the size of the performance differences across outdoor eligibility years and to see how well those differences predicted future marks. Outdoor eligibility year is the numbered year of an athlete’s outdoor competition eligibility. Reported class describes where the athlete was listed in school and can differ from outdoor eligibility.
 
-We used outdoor eligibility year as a categorical predictor, with first-year eligibility as the reference. Each regression estimated a separate difference for Years 2, 3, and 4 compared with Year 1. This let the size of the difference vary by year. Each regression also included an athlete-specific random intercept, which lets athletes have different underlying performance levels and accounts for observations from the same athlete being related. We used a common set of eligibility-year differences within each event. The models did not estimate a separate progression for each athlete or adjust for school, conference, wind, or calendar season.  
+We reused linked athlete IDs where the project had already matched name variants or transfers. Where a reviewed ID was unavailable, the preparation grouped records by athlete name. When a name appeared at multiple universities in the same season and the records could not be linked confidently, the affected group was excluded. For eligibility, we used a previously reviewed value for the same athlete and season where available. Otherwise, we used a consistent recorded outdoor class year as a proxy. We excluded cases with unresolved eligibility and cases without a valid mark.
 
-| Approach | How it works | What it tells us |
+We spot-checked a documented conflict against USC’s 2016 roster and the TFRRS outdoor qualifying list. The TFRRS list identifies Amalie Iuel of USC as Year 3 for the 56.37-second 400H mark, supporting the reviewed Year 3 assignment even though one project record labeled that mark Year 4. Systematic roster verification of the remaining name matches and eligibility values is incomplete. In the prepared data, 314 of the 400H rows, 950 of the 400m rows, and 563 of the long jump rows used the consistent source-year proxy. [USC 2016 roster](https://usctrojans.com/sports/track-and-field/roster/2016) and [TFRRS outdoor qualifying list](https://www.tfrrs.org/archived_lists/1686/2016_NCAA_Div._I_West_Outdoor_Qualifying_%28FINAL%29).
+
+The prepared datasets contain 3,051 athlete-event-season records across the four events. Both main 100H regressions exclude one unusually slow 2024 result that was the athlete’s sole 100H mark in our files for that season. We retained the athlete’s other seasons and left the source record intact. [Table 3](#analysis-counts) shows the prepared and fitted totals.
+
+<a id="analysis-counts"></a>
+
+**Table 3. Prepared records and records used in the main regressions**
+
+| Event | Prepared dataset | Main OLS models |
 | --- | --- | --- |
-| Original-scale mixed-effects regression | Fits season-best time in seconds or distance in meters. The year indicators and athlete random intercept are added directly on that scale. | Each year coefficient is the estimated difference from Year 1 in seconds or meters. For example, −0.55 seconds means a faster time in a running event. |
-| Log-scale mixed-effects regression | Fits the natural logarithm of the same season best with the same year indicators and athlete random intercept. We convert a year coefficient `b` to a percent difference using `100 × (exp(b) − 1)`. | The year coefficients describe proportional differences. For example, −3.61% in a running event means the estimated time is 3.61% lower. |
+| 100-meter hurdles | 705 | 704 |
+| 400-meter hurdles | 501 | 501 |
+| 400 meters | 984 | 984 |
+| Long jump | 861 | 861 |
+| Total | 3,051 | 3,050 |
 
-ZZZ What is a mixed-effects regression?  If you don't know, then you should not be using it.   ZZZ
+### Two ordinary least squares models
 
-Both models used maximum likelihood ZZZ Replace maximum likelihood with Ordinary least Squares ZZZ to estimate the eligibility-year coefficients, between-athlete variance, and residual variance. In the equation below, the response is either the season best or its natural logarithm. Each year indicator is 1 for its named year and 0 otherwise.
+We fit two ordinary least squares (OLS) regressions separately for each event. OLS estimates the coefficients that minimize the sum of squared differences between the observed and fitted outcomes. The original-scale model uses seconds for races and meters for long jump. Its year coefficients are differences in mean season bests. The log-scale model uses the natural logarithm of the same marks so that year differences can be expressed proportionally. We convert a log-scale coefficient `b` to a percentage with `100 × (exp(b) − 1)`. This compares the geometric means of the two eligibility-year groups.
+
+In both models, Year 1 is the reference, and the indicators for Years 2, 3, and 4 each have their own coefficient. For example, the Year 3 coefficient compares Year 3 with Year 1. The original-scale intercept is the Year 1 mean, and exponentiating the log-scale intercept gives the Year 1 geometric mean.
 
 ```text
-response = intercept + b2 × Year2 + b3 × Year3 + b4 × Year4
-           + athlete random intercept + residual
+Outcome = intercept + b2 × Year2 + b3 × Year3 + b4 × Year4 + error
 ```
 
-The intercept describes Year 1 on the fitted scale for an athlete with a random intercept of zero. ZZZ which athletes have a random intercept of zero ZZZ  An athlete’s estimated adjustment is shared across their seasons. Athletes with fewer observations generally have adjustments closer to zero because the model has less information about their usual level. In the log model, the residual is the log of the ratio of the observed time or distance to the exponentiated fitted value. A log residual of zero means those values agree. We exponentiated the year contrasts ZZZ do you know what a contrast is ZZZ to interpret them as percent differences in time or distance, and exponentiated the ends of the log-scale confidence intervals before converting them to percentages.
+The earlier notebook used a mixed-effects regression. A mixed-effects model includes a shared relationship for eligibility year and an athlete-specific intercept, which lets athletes start from different typical performance levels. In the revised OLS models, each year group has one fitted value for an event and scale. Because an athlete can contribute multiple seasons, we clustered the standard errors by athlete for the 95% confidence intervals. Clustering accounts for possible dependence in the uncertainty estimates. The coefficients describe differences between the observed eligibility-year groups and can reflect differences in which athletes competed in each year.
 
-
-
-### Three model diagnostics
-
-A fitted value is what the model estimates for a season best in the data used to fit it. Here the estimate includes the athlete’s random intercept. A residual is the actual result minus that fitted value. If the model fits a hurdle time of 14.00 seconds and the athlete ran 14.45 seconds, the residual is +0.45 seconds. For running, positive residuals mean slower times than fitted. For long jump, positive residuals mean farther jumps than fitted. Negative residuals reverse those interpretations. Original-scale residuals are measured in seconds or meters. Log-scale residuals are measured in log units.
-
-| Diagnostic | What the axes show | How we interpreted it |
-| --- | --- | --- |
-| **Residuals versus fitted** | Fitted values on the horizontal axis and signed residuals on the vertical axis, both on the model’s scale. | We looked for a cloud centered around zero across the fitted range. A curve or shift suggests the model tends to fit too high or too low in part of that range. Isolated points show specific marks that differed sharply from their fitted values. |
-| **Whitened residual Q–Q plot** | Theoretical normal quantiles on the horizontal axis and ordered standardized whitened residuals on the vertical axis. Whitening adjusts for the within-athlete covariance estimated by the model. | Points near the reference line support the model’s normal-error approximation. Bending upward at the right end indicates unusually large positive residuals. A drop at the left end indicates unusually large negative residuals. The tails matter even when the middle looks straight. |
-| **Spread versus fitted** | Fitted values on the horizontal axis and the square root of the absolute standardized conditional residual on the vertical axis. Taking the absolute value puts above- and below-fit errors on the same scale. | We looked for similar vertical spread across the fitted range. A widening cloud or a concentration of high points in one part of the plot suggests errors are larger for some fitted performances. We examined the overall cloud and any isolated large errors. |
-
-The residuals-versus-fitted and spread plots both use conditional residuals, which subtract the fit that includes the athlete adjustment. The spread plot standardizes each of those residuals by its estimated standard deviation before applying the square-root transformation. A standardized residual with magnitude 4, for example, appears at height 2 in the spread plot. The Q–Q plot starts with the residuals around the overall eligibility-year fit, then uses the model’s estimated covariance to adjust for the dependence between seasons from the same athlete. It also scales the adjusted residuals before comparing them with normal quantiles. The two types of standardized residuals therefore answer different questions. The Q–Q correlation describes overall alignment and can be close to 1 even when individual points in a tail depart from the line.
-
-The full-sample models include unusual recorded performances. To see how those marks affected the results, we flagged athlete-seasons with an absolute standardized conditional residual above 3 in either regression. We removed that same set of flagged records from both regressions for a single sensitivity refit. This lets us compare the two model scales using the same records.
+We report R² to show how much variation eligibility year explains on each model’s fitted scale. For prediction, we trained on earlier seasons and tested on the next season, advancing one year at a time. We compared both models with a baseline that predicts a returning athlete will repeat their most recent recorded season best. All three methods were scored on the same returning-athlete records using mean absolute error (MAE) in seconds or meters. We converted log-model predictions back to the original scale using a correction estimated from the training residuals.
 
 ## Results
 
-### Estimated differences by outdoor eligibility year
+### Eligibility-year coefficients
 
-ZZZ This section needs more introduction and more model results.  Specifically, summaries of the model performance and the coefficients.  ZZZ
+[Table 4](#model-coefficients) shows each year’s estimated difference from Year 1 and the approximate 95% confidence interval for the Year 4 comparison. Negative differences mean faster race times, and positive differences mean longer jumps. Start with the Year 4 column to compare the size of the difference across events.
 
-Each cell ZZZ where? is each cell.  Need to guide your reader to what you want them to look at ZZZ compares the listed eligibility year with Year 1. Negative values mean lower, faster times in the running events. Positive values mean longer jumps. The last column shows the approximate 95% confidence interval for the Year 4 difference from Year 1.
+<a id="model-coefficients"></a>
 
-ZZZ Need a <a id=  </a> tag here ZZZ
-| Event | Regression | Year 2 vs. 1 | Year 3 vs. 1 | Year 4 vs. 1 | Approx. 95% interval for Year 4 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| 100m hurdles | Original scale | −0.254 s | −0.335 s | −0.552 s | −0.768 to −0.336 s |
-| 100m hurdles | Log scale | −1.66% | −2.40% | −3.61% | −4.73% to −2.46% |
-| 400m hurdles | Original scale | −0.929 s | −1.327 s | −1.805 s | −2.354 to −1.256 s |
-| 400m hurdles | Log scale | −1.49% | −2.17% | −2.92% | −3.77% to −2.06% |
-| 400 meters | Original scale | −0.600 s | −0.832 s | −0.833 s | −1.130 to −0.536 s |
-| 400 meters | Log scale | −1.06% | −1.49% | −1.52% | −2.04% to −1.00% |
-| Long jump | Original scale | +0.097 m | +0.169 m | +0.211 m | +0.155 to +0.268 m |
-| Long jump | Log scale | +1.77% | +3.04% | +3.70% | +2.67% to +4.75% |
+**Table 4. Estimated differences from first-year outdoor eligibility**
 
-Both regressions estimated better season bests in Year 4 than in Year 1 for each event. In the hurdles, the fitted differences grew across the eligibility-year categories. In the 400 meters, Years 3 and 4 had almost the same estimated difference from Year 1, so most of the modeled difference appeared by Year 3. In long jump, the original-scale model estimated a Year 4 advantage of about 21 centimeters. These are average associations in the observed athletes. Individual progression can vary, and the models do not identify the cause of the differences.
+| Event | Model | Year 2 vs. 1 | Year 3 vs. 1 | Year 4 vs. 1 | 95% interval for Year 4 |
+| --- | --- | --- | --- | --- | --- |
+| 100-meter hurdles | Original scale | −0.269 s | −0.512 s | −0.580 s | −0.736 s to −0.424 s |
+| 100-meter hurdles | Log scale | −1.86% | −3.53% | −3.98% | −5.03% to −2.92% |
+| 400-meter hurdles | Original scale | −1.001 s | −1.678 s | −2.538 s | −3.263 s to −1.814 s |
+| 400-meter hurdles | Log scale | −1.60% | −2.75% | −4.09% | −5.22% to −2.94% |
+| 400 meters | Original scale | −0.660 s | −1.279 s | −1.409 s | −1.888 s to −0.931 s |
+| 400 meters | Log scale | −1.15% | −2.25% | −2.49% | −3.32% to −1.65% |
+| Long jump | Original scale | +0.134 m | +0.241 m | +0.296 m | +0.211 m to +0.382 m |
+| Long jump | Log scale | +2.44% | +4.35% | +5.29% | +3.73% to +6.87% |
 
+Both models estimated better season bests in each successive eligibility-year group across all four events. On the original scale, Year 4 was about 0.58 seconds faster in 100H, 2.54 seconds faster in 400H, and 1.41 seconds faster in the 400 meters. Year 4 long jump marks were about 30 centimeters farther. On the log scale, the Year 4 differences were about 4.0%, 4.1%, and 2.5% faster in the three races and 5.3% farther in long jump. In the 400 meters, most of the estimated difference appeared by Year 3, with a smaller improvement from Year 3 to Year 4.
 
-ZZZ From our discussion, we said that we would only mention the diagnostics if something was problematic.ZZZ
+### Model fit and later-season predictions
 
-ZZZ I think that lines 142 to line 185 can be in the Appendix ZZZ
-ZZZ I think we can remove the large outlier in the 100H ZZZ
+Eligibility year explained about 4% to 8% of the variation on the fitted scales, as shown in [Table 5](#model-fit). The 400H models explained the largest share and the 400-meter models the smallest. The Year 1 values give the reference for interpreting the coefficients in Table 4.
 
-### What the three diagnostics showed
+<a id="model-fit"></a>
 
-Table @event-diagnostics pairs two numerical checks with the plots. A Q–Q correlation closer to 1 indicates that the whitened residual points followed a straighter line overall. The largest absolute standardized conditional residual identifies the most extreme error in the residuals-versus-fitted and spread plots. These summaries help compare the fits alongside the shape and tails of the plots.
+**Table 5. Year 1 fitted values and model R²**
 
+| Event | Original-scale Year 1 mean | Log-scale Year 1 geometric mean | Original-scale R² | Log-scale R² |
+| --- | --- | --- | --- | --- |
+| 100-meter hurdles | 14.26 s | 14.23 s | 0.068 | 0.069 |
+| 400-meter hurdles | 61.52 s | 61.44 s | 0.080 | 0.082 |
+| 400 meters | 56.07 s | 55.99 s | 0.041 | 0.041 |
+| Long jump | 5.70 m | 5.68 m | 0.060 | 0.061 |
 
-<a id="event-diagnostics"></a>
-| Event | Q–Q correlation, original | Q–Q correlation, log | Largest absolute standardized conditional residual, original | Largest absolute standardized conditional residual, log |
-| --- | ---: | ---: | ---: | ---: |
-| 100-meter hurdles | 0.7735 | 0.8484 | 18.83 | 16.50 |
-| 400-meter hurdles | 0.9674 | 0.9768 | 7.13 | 6.56 |
-| 400 meters | 0.9853 | 0.9898 | 6.08 | 5.77 |
-| Long jump | 0.9903 | 0.9814 | 6.24 | 6.80 |
+The most recent recorded season best had the lowest test MAE in all four events ([Table 6](#model-accuracy)). For example, in the 400H it missed by about 1.49 seconds on average, compared with about 2.42 seconds for either regression. The original and log models gave nearly identical prediction errors in each event. For returning athletes in this sample, their own earlier results predicted their next recorded season best more accurately than eligibility year alone.
 
-#### 100-meter hurdles
+<a id="model-accuracy"></a>
 
-![100-meter hurdles residuals versus fitted, whitened residual Q–Q, and spread versus fitted for the original and log scales](figures/100h_regression_diagnostics.png)
+**Table 6. Later-season mean absolute prediction error among returning athletes**
 
-- **Residuals versus fitted.** On the original scale, the 32.80-second mark was about 15 seconds slower than its fitted time of roughly 17.8 seconds. Most of the other residuals occupy a much narrower band around zero. Two large negative residuals for the same athlete appear among the slowest fitted times, where the model fitted slower times than the athlete actually ran. Both the positive and negative extremes remain visible on the log scale.
-- **Whitened residual Q–Q plot.** Both upper tails bend above the line, with one point far above even the next-largest residuals. The Q–Q correlation rose from 0.7735 to 0.8484 on the log scale. This was the largest improvement from logging across the four events, and both correlations were still the lowest of the four events on their respective scales.
-- **Spread versus fitted.** The fastest and most densely populated fitted times mostly have small standardized errors. The highest points appear toward the slower end, including the unusually slow mark and the large errors in the opposite direction. The log transformation reduced the maximum standardized residual magnitude from 18.83 to 16.50. The concentration of high points at slower fitted times remained.
+| Event | Test records | Original-scale OLS | Log-scale OLS | Most recent recorded result |
+| --- | --- | --- | --- | --- |
+| 100-meter hurdles | 313 | 0.635 s | 0.635 s | 0.314 s |
+| 400-meter hurdles | 229 | 2.418 s | 2.418 s | 1.487 s |
+| 400 meters | 411 | 2.071 s | 2.073 s | 1.157 s |
+| Long jump | 401 | 0.343 m | 0.342 m | 0.219 m |
 
-#### 400-meter hurdles
+### Diagnostic findings that affected interpretation
 
-![400-meter hurdles residuals versus fitted, whitened residual Q–Q, and spread versus fitted for the original and log scales](figures/400h_regression_diagnostics.png)
-
-- **Residuals versus fitted.** Both scales show a dense band around zero with large residuals on either side. In the original-scale fit, the 75.38-second mark was about 9.70 seconds slower than fitted. The size and sign of that miss indicate that the model gave an overly fast fitted time for that observation.
-- **Whitened residual Q–Q plot.** The middle points track the line more closely than the upper tail. Several of the largest positive residuals rise above the line on both scales. Logging brought the overall correlation from 0.9674 to 0.9768, and the right tail remained visible.
-- **Spread versus fitted.** Most of the points lie in a lower band, with scattered large errors around the center and at slower fitted times. The largest standardized residual decreased from 7.13 to 6.56 under the log model. The isolated high points show that the largest errors persisted even with the change in scale.
-
-#### 400 meters
-
-![400 meters residuals versus fitted, whitened residual Q–Q, and spread versus fitted for the original and log scales](figures/400m_regression_diagnostics.png)
-
-- **Residuals versus fitted.** Both fits have a dense cloud near zero with a slight upward pattern across the fitted range. The positive points toward the slower end represent marks slower than fitted. Some of the biggest misses also occur within the main fitted range.
-- **Whitened residual Q–Q plot.** The middle of both plots follows the reference line closely. The upper tail rises above it, with the departure slightly smaller on the log scale. Overall Q–Q correlation increased from 0.9853 to 0.9898.
-- **Spread versus fitted.** Both scales show isolated high points and a rising band on the slower side of the main cloud. The largest standardized residual was 6.08 on the original scale and 5.77 on the log scale. The plots suggest a small change from logging and similar error patterns overall.
-
-#### Long jump
-
-![Long jump residuals versus fitted, whitened residual Q–Q, and spread versus fitted for the original and log scales](figures/long_jump_regression_diagnostics.png)
-
-- **Residuals versus fitted.** The point cloud is centered near zero over much of the main fitted range. Some jumps are well below their fitted distances. For example, a 4.29-meter jump was about 1.03 meters shorter than the original-scale fitted value. Its negative residual means the model overestimated distance.
-- **Whitened residual Q–Q plot.** The lower tail dips below the line on both scales, and the dip is stronger in the log fit. The original-scale Q–Q correlation was 0.9903, compared with 0.9814 for the log fit. This was the only event where logging gave weaker overall alignment.
-- **Spread versus fitted.** Some of the largest standardized errors appear at shorter fitted distances. The maximum magnitude increased from 6.24 to 6.80 when we used log distance. The lower-tail departure and the largest standardized error both favored the original scale.
-
-### How unusual results affected the findings
-
-We flagged 33 athlete-season records across the four events ZZZ why and how were they flagged.  That is, what criteria were used to flag them ZZZ . Each event used the same removal set for its two refits. We removed the flagged season-best row, kept the athlete’s other seasons, and used no replacement mark for that season. The full-sample estimates remain the main results.
-
-| Event | Q–Q correlation, original before → after | Q–Q correlation, log before → after | Maximum standardized error, original before → after | Maximum standardized error, log before → after |
-| --- | ---: | ---: | ---: | ---: |
-| 100-meter hurdles | 0.7735 → 0.9696 | 0.8484 → 0.9787 | 18.83 → 4.46 | 16.50 → 4.56 |
-| 400-meter hurdles | 0.9674 → 0.9898 | 0.9768 → 0.9933 | 7.13 → 3.52 | 6.56 → 3.38 |
-| 400 meters | 0.9853 → 0.9920 | 0.9898 → 0.9948 | 6.08 → 3.40 | 5.77 → 3.39 |
-| Long jump | 0.9903 → 0.9969 | 0.9814 → 0.9926 | 6.24 → 3.01 | 6.80 → 3.36 |
-
-The biggest change was in the 100-meter hurdles. After the most extreme marks were removed, the signed residuals used much less of the original vertical range, and the Q–Q points tracked the reference line more closely. The standardized maximum still exceeded 4 on both scales. The sensitivity plots in the notebook compare residuals versus fitted and the whitened Q–Q plots directly. The maximum standardized errors also quantify how the highest point of the spread diagnostic would change, since its vertical axis is the square root of that magnitude. For example, the highest original-scale 100H point corresponds to a spread height of about 4.34 before and 2.11 after. Because the screening rule specifically targets large residuals, these comparisons describe how sensitive the model is to those observations. The screening rule alone leaves the validity of the source marks unresolved.
-
-| Event | Flagged athlete-seasons | Year 4 vs. 1, original-scale before → after | Year 4 vs. 1, log-scale before → after |
-| --- | ---: | ---: | ---: |
-| 100-meter hurdles | 5 | −0.552 → −0.434 s | −3.61% → −3.05% |
-| 400-meter hurdles | 5 | −1.805 → −1.619 s | −2.92% → −2.67% |
-| 400 meters | 12 | −0.833 → −0.813 s | −1.52% → −1.48% |
-| Long jump | 11 | +0.211 → +0.195 m | +3.70% → +3.36% |
-
-The estimated Year 4 differences got smaller in all four events after the refits. Both regressions still estimated faster Year 4 season bests for the three running events and longer Year 4 season bests for long jump. The 400-meter estimates changed the least. Overall, the log scale improved Q–Q alignment for the three running events, especially the 100-meter hurdles, and the original scale had better alignment for long jump.
+The 400H regressions still missed several unusually slow marks, and the log transformation left a visible upper tail. The long jump log model had larger departures in the lower tail than the original-scale model. After excluding the extreme 100H record, the Year 4 estimate still indicated faster times. A second check flagging unusually large residuals across all four events also preserved the direction of every Year 4 estimate. The [appendix](#appendix) contains the plots, criteria, and numerical comparisons.
 
 ## Conclusion
 
-ZZZ Summarize the entire process and what you did hereZZZ
+We collected women’s outdoor track and field results for four events from 20 universities, selected each athlete’s best recorded mark per event and season, and summarized those marks by reported class. We then fit original-scale and log-scale OLS regressions to estimate differences by outdoor eligibility year and tested both on later seasons.
 
-Among athletes in the sampled programs ZZZ by programs do you mean universitiesZZZ, later outdoor eligibility years were associated with faster race times and longer jumps. The Year 4 advantage appeared in all four events on both modeling scales and remained after the flagged results were removed. The size of that advantage depended on which observations were included, especially in the 100-meter hurdles. The log scale gave closer overall Q–Q alignment in the three running events, while the original scale gave closer alignment in long jump.
+Year 4 marks were faster or farther than Year 1 marks in all four events, and the direction held after screening unusually large residuals. Eligibility year explained a modest share of performance variation. A returning athlete’s most recent recorded mark predicted their next season better than either regression. These are group-level associations. Uneven meet coverage, the selected universities, and unresolved eligibility and identity checks limit how precisely we can interpret the differences or apply them to other athletes.
 
-We interpret these estimates as group-level differences in recorded season bests. Athletes can follow different paths, and the models cannot establish whether advancing an eligibility year caused a change in performance. The sample represents 20 selected programs, coverage varies by season, and some athlete identities and eligibility years still need verification. Our clearest finding is the direction of the Year 4 difference across all four events. The exact size of that difference deserves more caution, particularly in the hurdles, where unusually large residuals remained visible even after changing the model scale.
+<a id="appendix"></a>
 
 ## Appendix
 
+### Residual checks
 
-ZZZ This table needs some context ZZZ
+A residual is the observed outcome minus the fitted outcome on the model’s scale. A positive residual means a slower race or farther jump than fitted. We checked signed residuals against fitted values for unusually large misses, inspected a normal Q–Q plot for tail departures, and plotted the square root of the absolute standardized residual against the fitted value to compare error spread. The four vertical bands in the fitted-value plots correspond to the four eligibility-year fitted values. In the earlier mixed-effects workflow, the Q–Q plot used the fitted within-athlete covariance to whiten the residuals. Here OLS fits a constant-variance working model, so the normal Q–Q plot uses leverage-standardized OLS residuals. Athlete clustering is used for the coefficient intervals.
+
+[Table A1](#diagnostic-summary) reports the Q–Q alignment and largest standardized residual for each model. A correlation closer to 1 means a straighter Q–Q plot overall. Individual points in the tails can still depart from the line.
+
+<a id="diagnostic-summary"></a>
+
+**Table A1. Residual checks for the main OLS models**
+
+| Event | Q–Q correlation, original | Q–Q correlation, log | Maximum absolute standardized residual, original | Maximum absolute standardized residual, log |
+| --- | --- | --- | --- | --- |
+| 100-meter hurdles | 0.9749 | 0.9832 | 3.85 | 3.52 |
+| 400-meter hurdles | 0.9846 | 0.9909 | 5.17 | 4.71 |
+| 400 meters | 0.9910 | 0.9945 | 3.72 | 3.47 |
+| Long jump | 0.9969 | 0.9913 | 3.77 | 4.20 |
+
+[Figure A1](#fig-diag-100h). The 100H log fit has better overall Q–Q alignment after the extreme 2024 result is excluded, though some slower marks still sit well above their fitted values.
+
+<a id="fig-diag-100h"></a>
+
+![100-meter hurdles OLS residuals versus fitted, normal Q–Q, and spread versus fitted](figures/100h_regression_diagnostics.png)
+
+*Figure A1. 100-meter hurdles residual diagnostics on the original and log scales.*
+
+[Figure A2](#fig-diag-400h). The 400H plots show an upper tail on both scales. The largest error is in the positive direction, where an observed time was slower than fitted.
+
+<a id="fig-diag-400h"></a>
+
+![400-meter hurdles OLS residuals versus fitted, normal Q–Q, and spread versus fitted](figures/400h_regression_diagnostics.png)
+
+*Figure A2. 400-meter hurdles residual diagnostics on the original and log scales.*
+
+[Figure A3](#fig-diag-400m). The 400-meter fits show mild departures in the tails. Logging changes the size of the largest standardized error only modestly.
+
+<a id="fig-diag-400m"></a>
+
+![400 meters OLS residuals versus fitted, normal Q–Q, and spread versus fitted](figures/400m_regression_diagnostics.png)
+
+*Figure A3. 400 meters residual diagnostics on the original and log scales.*
+
+[Figure A4](#fig-diag-long_jump). The long jump log fit has a more pronounced lower tail and a larger maximum standardized residual. The most negative misses are shorter jumps than fitted.
+
+<a id="fig-diag-long_jump"></a>
+
+![Long jump OLS residuals versus fitted, normal Q–Q, and spread versus fitted](figures/long_jump_regression_diagnostics.png)
+
+*Figure A4. Long jump residual diagnostics on the original and log scales.*
+
+### Outlier sensitivity
+
+For the sensitivity refit, we flagged an athlete-season if its absolute standardized residual exceeded 3 in either main OLS model. We removed the same flagged rows from both scales within each event for one refit, kept the athlete’s remaining seasons, and used no replacement marks. The 100H sensitivity screen started after the removal of the unusually slow 2024 result. In the original-scale 100H fit, removing that one mark reduced the largest standardized residual from 16.86 to 3.85 and changed the estimated Year 3 difference from 0.39 seconds faster to 0.51 seconds faster. The Year 4 point estimate stayed at 0.58 seconds faster. As [Table A2](#sensitivity) shows, this flagged 26 additional records across the four events. All Year 4 differences kept their original direction. The threshold identifies marks that are unusual relative to the model.
+
+<a id="sensitivity"></a>
+
+**Table A2. Year 4 estimates before and after the additional residual screen**
+
+| Event | Additional records flagged | Original scale, main → refit | Log scale, main → refit |
+| --- | --- | --- | --- |
+| 100-meter hurdles | 9 | -0.580 s → -0.560 s | -3.98% → -3.86% |
+| 400-meter hurdles | 3 | -2.538 s → -2.448 s | -4.09% → -3.96% |
+| 400 meters | 7 | -1.409 s → -1.356 s | -2.49% → -2.40% |
+| Long jump | 7 | +0.296 m → +0.293 m | +5.29% → +5.22% |
+
+### Data fields and analysis files
+
+[Table A3](#data-fields) describes fields in the source and processed CSVs. These fields record the competition setting and provide details needed to review an individual result. Some entries are missing when the source did not provide the information.
+
+<a id="data-fields"></a>
+
+**Table A3. Additional fields in the project data**
+
 | Other fields | What they show |
 | --- | --- |
 | `unit`, `indoor_outdoor` | Unit of measurement and competition setting |
@@ -228,4 +267,4 @@ ZZZ This table needs some context ZZZ
 | `birth_date`, `age_at_meet` | Birth date and age, when reliably sourced |
 | `source_url`, `data_status` | Source link and review status |
 
-The [scripts folder](scripts/) contains the ACC and SEC annual build scripts and legacy audit scripts. To rebuild a season, run the corresponding build script with the year, for example `python scripts/build_sec_all_meets.py 2024`. Then run the matching legacy audit script to restore and flag older unmatched records. The audit scripts use earlier Git commits and may require the full repository history.
+The [repository scripts](https://github.com/jaiamcgee/collegetrackperformances/tree/main/scripts) rebuild and audit the ACC and SEC annual files. The revised analysis was run on the prepared athlete-season snapshot embedded in the [original regression notebook](https://github.com/jaiamcgee/collegetrackperformances/blob/main/All_events_regression_model_checks-2-2.ipynb). The accompanying `ols_analysis.py` reproduces the revised fits and diagnostics. Run `python ols_analysis.py PATH_TO_NOTEBOOK` from the extracted folder (the summary is printed and the diagnostic figures are regenerated) with NumPy, pandas, SciPy, and Matplotlib installed.
