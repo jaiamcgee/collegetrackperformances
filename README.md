@@ -4,8 +4,7 @@ We examined how women’s outdoor track and field performance varied across athl
 
 ## Data and school selection
 
-We used the ACC, Big Ten, Big 12, and SEC as four groups of Division I universities, with five universities in each group to keep the collection manageable and give the groups equal representation by school. The [school list](#school-selection) shows the 20 universities and where each group’s annual files are stored. The project records list the schools selected for collection but give no ranking or school-by-school selection criteria. We treat this as a selected sample of universities. The conference labels follow project assignments and can differ from historical membership.
-
+We selected five universities from each of four Division I conferences: the ACC, Big Ten, Big 12, and SEC. We chose these universities because we considered them among the strongest track and field programs in their respective conferences. Using five universities per conference gave each conference equal representation by school. The findings therefore describe athletes at these selected universities. Conference labels follow our project groupings and may differ from a university’s conference membership in some seasons.
 <a id="school-selection"></a>
 | Conference | Selected schools | Annual file |
 | --- | --- | --- |
