@@ -120,8 +120,9 @@ The full-sample models include unusual recorded performances. To see how those m
 
 ZZZ This section needs more introduction and more model results.  Specifically, summaries of the model performance and the coefficients.  ZZZ
 
-Each cell compares the listed eligibility year with Year 1. Negative values mean lower, faster times in the running events. Positive values mean longer jumps. The last column shows the approximate 95% confidence interval for the Year 4 difference from Year 1.
+Each cell ZZZ where? is each cell.  Need to guide your reader to what you want them to look at ZZZ compares the listed eligibility year with Year 1. Negative values mean lower, faster times in the running events. Positive values mean longer jumps. The last column shows the approximate 95% confidence interval for the Year 4 difference from Year 1.
 
+ZZZ Need a <a id=  </a> tag here ZZZ
 | Event | Regression | Year 2 vs. 1 | Year 3 vs. 1 | Year 4 vs. 1 | Approx. 95% interval for Year 4 |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 100m hurdles | Original scale | −0.254 s | −0.335 s | −0.552 s | −0.768 to −0.336 s |
@@ -138,10 +139,15 @@ Both regressions estimated better season bests in Year 4 than in Year 1 for each
 
 ZZZ From our discussion, we said that we would only mention the diagnostics if something was problematic.ZZZ
 
+ZZZ I think that lines 142 to line 185 can be in the Appendix ZZZ
+ZZZ I think we can remove the large outlier in the 100H ZZZ
+
 ### What the three diagnostics showed
 
-The table pairs two numerical checks with the plots. A Q–Q correlation closer to 1 indicates that the whitened residual points followed a straighter line overall. The largest absolute standardized conditional residual identifies the most extreme error in the residuals-versus-fitted and spread plots. These summaries help compare the fits alongside the shape and tails of the plots.
+Table @event-diagnostics pairs two numerical checks with the plots. A Q–Q correlation closer to 1 indicates that the whitened residual points followed a straighter line overall. The largest absolute standardized conditional residual identifies the most extreme error in the residuals-versus-fitted and spread plots. These summaries help compare the fits alongside the shape and tails of the plots.
 
+
+<a id="event-diagnostics"></a>
 | Event | Q–Q correlation, original | Q–Q correlation, log | Largest absolute standardized conditional residual, original | Largest absolute standardized conditional residual, log |
 | --- | ---: | ---: | ---: | ---: |
 | 100-meter hurdles | 0.7735 | 0.8484 | 18.83 | 16.50 |
@@ -183,7 +189,7 @@ The table pairs two numerical checks with the plots. A Q–Q correlation closer 
 
 ### How unusual results affected the findings
 
-We flagged 33 athlete-season records across the four events. Each event used the same removal set for its two refits. We removed the flagged season-best row, kept the athlete’s other seasons, and used no replacement mark for that season. The full-sample estimates remain the main results.
+We flagged 33 athlete-season records across the four events ZZZ why and how were they flagged.  That is, what criteria were used to flag them ZZZ . Each event used the same removal set for its two refits. We removed the flagged season-best row, kept the athlete’s other seasons, and used no replacement mark for that season. The full-sample estimates remain the main results.
 
 | Event | Q–Q correlation, original before → after | Q–Q correlation, log before → after | Maximum standardized error, original before → after | Maximum standardized error, log before → after |
 | --- | ---: | ---: | ---: | ---: |
@@ -205,12 +211,16 @@ The estimated Year 4 differences got smaller in all four events after the refits
 
 ## Conclusion
 
-Among athletes in the sampled programs, later outdoor eligibility years were associated with faster race times and longer jumps. The Year 4 advantage appeared in all four events on both modeling scales and remained after the flagged results were removed. The size of that advantage depended on which observations were included, especially in the 100-meter hurdles. The log scale gave closer overall Q–Q alignment in the three running events, while the original scale gave closer alignment in long jump.
+ZZZ Summarize the entire process and what you did hereZZZ
+
+Among athletes in the sampled programs ZZZ by programs do you mean universitiesZZZ, later outdoor eligibility years were associated with faster race times and longer jumps. The Year 4 advantage appeared in all four events on both modeling scales and remained after the flagged results were removed. The size of that advantage depended on which observations were included, especially in the 100-meter hurdles. The log scale gave closer overall Q–Q alignment in the three running events, while the original scale gave closer alignment in long jump.
 
 We interpret these estimates as group-level differences in recorded season bests. Athletes can follow different paths, and the models cannot establish whether advancing an eligibility year caused a change in performance. The sample represents 20 selected programs, coverage varies by season, and some athlete identities and eligibility years still need verification. Our clearest finding is the direction of the Year 4 difference across all four events. The exact size of that difference deserves more caution, particularly in the hurdles, where unusually large residuals remained visible even after changing the model scale.
 
 ## Appendix
 
+
+ZZZ This table needs some context ZZZ
 | Other fields | What they show |
 | --- | --- |
 | `unit`, `indoor_outdoor` | Unit of measurement and competition setting |
