@@ -145,7 +145,7 @@ We report R² to show how much variation eligibility year explains on each model
 
 Both models estimated better season bests in each successive eligibility-year group across all four events. On the original scale, Year 4 was about 0.58 seconds faster in 100H, 2.54 seconds faster in 400H, and 1.41 seconds faster in the 400 meters. Year 4 long jump marks were about 30 centimeters farther. On the log scale, the Year 4 differences were about 4.0%, 4.1%, and 2.5% faster in the three races and 5.3% farther in long jump. In the 400 meters, most of the estimated difference appeared by Year 3, with a smaller improvement from Year 3 to Year 4.
 
-##Model Fit and Prediction Results##
+##Model Fit and Prediction Results
 We used the first year of eligibility as the starting point for comparing season-best performances across eligibility years. Table 5 shows the Year 1 estimates from both models. For example, in the 100-meter hurdles, the Year 1 estimate was 14.26 seconds in the original model and 14.23 seconds in the log model after converting it back to seconds. The original model describes differences in seconds or meters, while the log model lets us describe those differences as percentages.
 
 We used R² to see how much of the variation in season-best performances each model explained. Across the four events, eligibility year explained about 4% to 8% of the variation. It explained the most for the 400-meter hurdles and the least for the 400 meters. This means athletes in the same eligibility year could still have very different season-best results.
