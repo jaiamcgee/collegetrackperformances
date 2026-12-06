@@ -1,11 +1,19 @@
-# College Track Performances
+# College Track Performances 
+ZZZ Let's put our names on this.  I'm always suspicious of anything someone writes and doesn't put their name on ZZZ
+ZZZ Make the title more descriptive of what is done in the report ZZZ
 
-We examined how women’s outdoor track and field performance varied across athletes’ college years at 20 universities from 2016 through 2026. We focused on the 100-meter hurdles (100H), 400-meter hurdles (400H), 400 meters (400m), and long jump. We summarized season bests by reported class and used regression to estimate how season bests differed across outdoor eligibility years. We also tested whether eligibility year helped predict a returning athlete’s next recorded season best.
+
+
+ZZZ  Give a statement about the goals and motivation. "In this paper we....." ZZZ
+We examined how women’s outdoor track and field performance varied across athletes’ college years at 20 universities from 2016 through 2026. We focused on the 100-meter hurdles (100H), 400-meter hurdles (400H), 400 meters (400m), and long jump. We summarized season bests by reported class and used regression to estimate how season bests differed across outdoor eligibility years. We also tested whether eligibility year helped predict a returning athlete’s next recorded season best.  ZZZ In a sentence or two describe what the reader should expect from the rest of the report. To quote an old friend of mine: a data analysis is not a mystery novel.  Be up front about the results.ZZZ
 
 ## Data and school selection
 
 We selected five universities from each of four Division I conferences: the ACC, Big Ten, Big 12, and SEC. We chose these universities because we considered them among the strongest track and field programs in their respective conferences. Using five universities per conference gave each conference equal representation by school. The findings therefore describe athletes at these selected universities. Conference labels follow our project groupings and may differ from a university’s conference membership in some seasons.
+
 <a id="school-selection"></a>
+
+**Table 1: ZZZ**
 | Conference | Selected schools | Annual file |
 | --- | --- | --- |
 | ACC | Clemson, Duke, Florida State, Stanford, Virginia | `data/processed/acc_YYYY.csv` |
@@ -15,7 +23,7 @@ We selected five universities from each of four Division I conferences: the ACC,
 
 We collected results from the [Track & Field Results Reporting System (TFRRS)](https://www.tfrrs.org/) by school, season, and event. The [raw files](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/raw) contain school-by-year records where available. The [processed files](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/processed) combine records by conference and year, with separate event files under [by_event](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/processed/by_event).
 
-The ACC and SEC audits compared previously sourced records with the rebuilt TFRRS files using athlete, school, event, and meet details. Older entries without a source link were omitted. Previously sourced entries without a match were kept and labeled `legacy_source_needs_review`. These records could contribute a season best if their mark was valid. The flag identifies records whose athlete, meet, date, and mark still need confirmation against the linked result or an official meet result. The annual reports record the number of matches, retained entries, and omitted entries. [ACC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/acc_2016_2026_audit.csv) and [SEC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/sec_2016_2026_audit.csv).
+The ACC and SEC audits ZZZ did we do an audit?ZZZ compared previously sourced records with the rebuilt TFRRS files using athlete, school, event, and meet details. Older entries without a source link were omitted. Previously sourced entries without a match were kept and labeled `legacy_source_needs_review`. These records could contribute a season best if their mark was valid. The flag identifies records whose athlete, meet, date, and mark still need confirmation against the linked result or an official meet result. The annual reports record the number of matches, retained entries, and omitted entries. [ACC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/acc_2016_2026_audit.csv) and [SEC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/sec_2016_2026_audit.csv).
 
 We excluded results without a valid time or distance, including unfinished races and foul jumps. We then selected the fastest recorded race or farthest recorded jump for each athlete, event, and outdoor season. We retained wind-assisted marks. Some wind and round information was missing. An athlete could have a faster race or longer jump at a meet missing from our files, so a season best here is the best mark we observed.
 
@@ -23,11 +31,11 @@ Coverage was especially sparse in 2020. The NCAA canceled its remaining winter a
 
 ## Season-best counts, averages, and plots
 
-[Table 1](#event-counts) counts athlete-event-season marks by conference group and the reported class attached to each mark. The Big 12 contributed the most marks (889) and the SEC the fewest (641). First-year marks were the largest class group overall (923), and 22 marks had an unknown reported class. A single athlete can contribute marks in multiple events or seasons. Counts reflect participation and the results we collected.
+[Table 2](#event-counts) counts athlete-event-season marks by conference group and the reported class attached to each mark. The Big 12 contributed the most marks (889) and the SEC the fewest (641). First-year marks were the largest class group overall (923), and 22 marks had an unknown reported class. A single athlete can contribute marks in multiple events or seasons. Counts reflect participation and the results we collected.
 
 <a id="event-counts"></a>
 
-**Table 1. Counts of recorded season bests by conference group and reported class**
+**Table 2. Counts of recorded season bests by conference group and reported class**
 
 | Conference | First-year | Sophomore | Junior | Senior | Unknown | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -37,11 +45,11 @@ Coverage was especially sparse in 2020. The NCAA canceled its remaining winter a
 | SEC | 210 | 145 | 164 | 122 | 0 | 641 |
 | **Total** | **923** | **777** | **742** | **617** | **22** | **3,081** |
 
-[Table 2](#event-averages) shows the average season best by reported class. Average times were faster in each successive class for all three running events. The average long jump rose from 5.71 meters for first-year athletes to 6.00 meters for seniors. The athletes represented in each class can differ, so these are group averages. The descriptive tables and figures summarize the original collection by reported class or recorded season. The regression uses eligibility year and applies the exclusions described in Methods.
+[Table 3](#event-averages) shows the average season best by reported class. Average times were faster in each successive class for all three running events. The average long jump rose from 5.71 meters for first-year athletes to 6.00 meters for seniors. The athletes represented in each class can differ, so these are group averages. The descriptive tables and figures summarize the original collection by reported class or recorded season. The regression uses eligibility year and applies the exclusions described in Methods.
 
 <a id="event-averages"></a>
 
-**Table 2. Average recorded season bests by reported class**
+**Table 3. Average recorded season bests by reported class**
 
 | Reported class | 100H (s) | 400H (s) | 400m (s) | Long jump (m) |
 | --- | ---: | ---: | ---: | ---: |
@@ -94,11 +102,11 @@ We reused linked athlete IDs where the project had already matched name variants
 
 We spot-checked a documented conflict against USC’s 2016 roster and the TFRRS outdoor qualifying list. The TFRRS list identifies Amalie Iuel of USC as Year 3 for the 56.37-second 400H mark, supporting the reviewed Year 3 assignment even though one project record labeled that mark Year 4. Systematic roster verification of the remaining name matches and eligibility values is incomplete. In the prepared data, 314 of the 400H rows, 950 of the 400m rows, and 563 of the long jump rows used the consistent source-year proxy. [USC 2016 roster](https://usctrojans.com/sports/track-and-field/roster/2016) and [TFRRS outdoor qualifying list](https://www.tfrrs.org/archived_lists/1686/2016_NCAA_Div._I_West_Outdoor_Qualifying_%28FINAL%29).
 
-The prepared datasets contain 3,051 athlete-event-season records across the four events. Both main 100H regressions exclude one unusually slow 2024 result that was the athlete’s sole 100H mark in our files for that season. We retained the athlete’s other seasons and left the source record intact. [Table 3](#analysis-counts) shows the prepared and fitted totals.
+The prepared datasets contain 3,051 athlete-event-season records across the four events. Both main 100H regressions exclude one unusually slow 2024 result that was the athlete’s sole 100H mark in our files for that season. We retained the athlete’s other seasons and left the source record intact. [Table 4](#analysis-counts) shows the prepared and fitted totals.
 
 <a id="analysis-counts"></a>
 
-**Table 3. Prepared records and records used in the main regressions**
+**Table 4. Prepared records and records used in the main regressions**
 
 | Event | Prepared dataset | Main OLS models |
 | --- | --- | --- |
@@ -108,9 +116,13 @@ The prepared datasets contain 3,051 athlete-event-season records across the four
 | Long jump | 861 | 861 |
 | Total | 3,051 | 3,050 |
 
+ZZZ Why is there a difference here between the two columns in Table 4ZZZ
+
 ### Two ordinary least squares models
 
-We fit two ordinary least squares (OLS) regressions separately for each event. OLS estimates the coefficients that minimize the sum of squared differences between the observed and fitted outcomes. The original-scale model uses seconds for races and meters for long jump. Its year coefficients are differences in mean season bests. The log-scale model uses the natural logarithm of the same marks so that year differences can be expressed proportionally. We convert a log-scale coefficient `b` to a percentage with `100 × (exp(b) − 1)`. This compares the geometric means of the two eligibility-year groups.
+We fit two ordinary least squares (OLS) regressions separately for each event. OLS estimates the coefficients that minimize the sum of squared differences between the observed and fitted outcomes. 
+ZZZ explain why we used the 'original-scale' model and the 'log-scale' model.  
+The original-scale model uses seconds for races and meters for long jump. Its year coefficients are differences in mean season bests. The log-scale model uses the natural logarithm of the same marks so that year differences can be expressed proportionally. We convert a log-scale coefficient `b` to a percentage with `100 × (exp(b) − 1)`. This compares the geometric means of the two eligibility-year groups.
 
 In both models, Year 1 is the reference, and the indicators for Years 2, 3, and 4 each have their own coefficient. For example, the Year 3 coefficient compares Year 3 with Year 1. The original-scale intercept is the Year 1 mean, and exponentiating the log-scale intercept gives the Year 1 geometric mean.
 
@@ -118,9 +130,10 @@ In both models, Year 1 is the reference, and the indicators for Years 2, 3, and 
 Outcome = intercept + b2 × Year2 + b3 × Year3 + b4 × Year4 + error
 ```
 
-The earlier notebook used a mixed-effects regression. A mixed-effects model includes a shared relationship for eligibility year and an athlete-specific intercept, which lets athletes start from different typical performance levels. In the revised OLS models, each year group has one fitted value for an event and scale. Because an athlete can contribute multiple seasons, we clustered the standard errors by athlete for the 95% confidence intervals. Clustering accounts for possible dependence in the uncertainty estimates. The coefficients describe differences between the observed eligibility-year groups and can reflect differences in which athletes competed in each year.
+The earlier notebook used a mixed-effects regression. ZZZ Not sure the reader knows that the earlier notebook was ZZZ.  ZZZ What is a mixed effects model ZZZ
+A mixed-effects model includes a shared relationship for eligibility year and an athlete-specific intercept, which lets athletes start from different typical performance levels. In the revised OLS models, each year group has one fitted value for an event and scale. Because an athlete can contribute multiple seasons, we clustered the standard errors by athlete for the 95% confidence intervals. Clustering accounts for possible dependence in the uncertainty estimates. The coefficients describe differences between the observed eligibility-year groups and can reflect differences in which athletes competed in each year.
 
-We report R² to show how much variation eligibility year explains on each model’s fitted scale. For prediction, we trained on earlier seasons and tested on the next season, advancing one year at a time. We compared both models with a baseline that predicts a returning athlete will repeat their most recent recorded season best. All three methods were scored on the same returning-athlete records using mean absolute error (MAE) in seconds or meters. We converted log-model predictions back to the original scale using a correction estimated from the training residuals.
+We report R²  to show how much variation eligibility year explains on each model’s fitted scale. For prediction, we trained on earlier seasons and tested on the next season, advancing one year at a time. We compared both models with a baseline that predicts a returning athlete will repeat their most recent recorded season best. All three methods were scored on the same returning-athlete records using mean absolute error (MAE) in seconds or meters. We converted log-model predictions back to the original scale using a correction estimated from the training residuals.
 
 ## Results
 
