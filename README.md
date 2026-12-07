@@ -1,11 +1,10 @@
-# College Track Performances 
-ZZZ Let's put our names on this.  I'm always suspicious of anything someone writes and doesn't put their name on ZZZ
-ZZZ Make the title more descriptive of what is done in the report ZZZ
+# Women’s Collegiate Track and Field Performance Across Outdoor Eligibility Years, 2016–2026
 
+**Jai’a McGee**
 
+In this report, we examine how women’s outdoor track and field season-best performances differed across outdoor eligibility years at 20 selected universities from 2016 through 2026. We focus on the 100-meter hurdles (100H), 400-meter hurdles (400H), 400 meters (400m), and long jump. Our goals are to describe the collected performances, estimate how Year 2, Year 3, and Year 4 marks compare with Year 1, and check whether those patterns remain similar under two outcome scales. As a secondary analysis, we compare the models’ forecasts for returning athletes with a simple forecast based on each athlete’s most recent result.
 
-ZZZ  Give a statement about the goals and motivation. "In this paper we....." ZZZ
-We examined how women’s outdoor track and field performance varied across athletes’ college years at 20 universities from 2016 through 2026. We focused on the 100-meter hurdles (100H), 400-meter hurdles (400H), 400 meters (400m), and long jump. We summarized season bests by reported class and used regression to estimate how season bests differed across outdoor eligibility years. We also tested whether eligibility year helped predict a returning athlete’s next recorded season best.  ZZZ In a sentence or two describe what the reader should expect from the rest of the report. To quote an old friend of mine: a data analysis is not a mystery novel.  Be up front about the results.ZZZ
+Across all four events, the estimated Year 4 group performed better on average than the Year 1 group: race times were lower by about 0.58 to 2.54 seconds, and long jumps were farther by about 0.30 meters on the original scale. Eligibility year explained only about 4% to 8% of the variation, and a returning athlete’s most recent mark predicted the next recorded season better than eligibility year alone. The report first describes the schools and data, then presents the season-best summaries, regression estimates, model checks, and limitations. These are group-level associations in the records we collected, not guaranteed changes for an individual athlete.
 
 ## Data and school selection
 
@@ -13,7 +12,8 @@ We selected five universities from each of four Division I conferences: the ACC,
 
 <a id="school-selection"></a>
 
-**Table 1: ZZZ**
+**Table 1. Selected universities and annual processed data files**
+
 | Conference | Selected schools | Annual file |
 | --- | --- | --- |
 | ACC | Clemson, Duke, Florida State, Stanford, Virginia | `data/processed/acc_YYYY.csv` |
@@ -23,7 +23,7 @@ We selected five universities from each of four Division I conferences: the ACC,
 
 We collected results from the [Track & Field Results Reporting System (TFRRS)](https://www.tfrrs.org/) by school, season, and event. The [raw files](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/raw) contain school-by-year records where available. The [processed files](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/processed) combine records by conference and year, with separate event files under [by_event](https://github.com/jaiamcgee/collegetrackperformances/tree/main/data/processed/by_event).
 
-The ACC and SEC audits ZZZ did we do an audit?ZZZ compared previously sourced records with the rebuilt TFRRS files using athlete, school, event, and meet details. Older entries without a source link were omitted. Previously sourced entries without a match were kept and labeled `legacy_source_needs_review`. These records could contribute a season best if their mark was valid. The flag identifies records whose athlete, meet, date, and mark still need confirmation against the linked result or an official meet result. The annual reports record the number of matches, retained entries, and omitted entries. [ACC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/acc_2016_2026_audit.csv) and [SEC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/sec_2016_2026_audit.csv).
+We conducted record-matching audits for the ACC and SEC by comparing previously sourced records with the rebuilt TFRRS files using athlete, school, event, and meet details. Older entries without a source link were omitted. Previously sourced entries without a match were retained and labeled `legacy_source_needs_review`; if valid, their marks could contribute to a season best. This flag means the athlete, meet, date, and mark still need confirmation against the linked result or an official meet result. The audit files report the number of matched, retained, and omitted entries. [ACC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/acc_2016_2026_audit.csv) and [SEC audit](https://github.com/jaiamcgee/collegetrackperformances/blob/main/data/processed/sec_2016_2026_audit.csv).
 
 We excluded results without a valid time or distance, including unfinished races and foul jumps. We then selected the fastest recorded race or farthest recorded jump for each athlete, event, and outdoor season. We retained wind-assisted marks. Some wind and round information was missing. An athlete could have a faster race or longer jump at a meet missing from our files, so a season best here is the best mark we observed.
 
@@ -116,35 +116,30 @@ The prepared datasets contain 3,051 athlete-event-season records across the four
 | Long jump | 861 | 861 |
 | Total | 3,051 | 3,050 |
 
-ZZZ Why is there a difference here between the two columns in Table 4ZZZ
+The 100H total differs because we set aside one unusually slow 2024 result before fitting either main regression. It was the athlete’s only 100H mark in our files for that season and had an unusually large effect on the fitted results. We retained the source record in the project data and kept the athlete’s other seasons; the regression count therefore is one lower than the prepared-data count. This sensitivity decision does not establish that the performance itself was invalid.
 
 ### Two ordinary least squares models
 
-We fit two ordinary least squares (OLS) regressions separately for each event. OLS estimates the coefficients that minimize the sum of squared differences between the observed and fitted outcomes. 
-ZZZ explain why we used the 'original-scale' model and the 'log-scale' model.  
-The original-scale model uses seconds for races and meters for long jump. Its year coefficients are differences in mean season bests. The log-scale model uses the natural logarithm of the same marks so that year differences can be expressed proportionally. We convert a log-scale coefficient `b` to a percentage with `100 × (exp(b) − 1)`. This compares the geometric means of the two eligibility-year groups.
+We fit two ordinary least squares (OLS) regressions separately for each event. OLS estimates coefficients by minimizing the squared differences between observed and fitted outcomes. We used the original-scale model because its results are easy to interpret in the event’s familiar units: seconds for races and meters for long jump. We also used a log-scale model to express differences proportionally and to check whether the overall pattern was similar when the outcome was modeled on a different scale. The log model can reduce the influence of very large values because it compresses the outcome scale.
 
-ZZZ Why are we using the geometric mean?  Explain that to your readers ZZZ
+The log model estimates differences in the average natural logarithm of performance. Exponentiating that average gives the geometric mean, which is the central value appropriate to a model of log-transformed data. It is useful here because comparisons can be expressed as percentages: for a coefficient `b`, the percent difference is `100 × (exp(b) − 1)`. The geometric mean is not the same as the ordinary arithmetic mean; it summarizes multiplicative or proportional differences and is generally less affected by unusually large values.
 In both models, Year 1 is the reference, and the indicators for Years 2, 3, and 4 each have their own coefficient. For example, the Year 3 coefficient compares Year 3 with Year 1. The original-scale intercept is the Year 1 mean, and exponentiating the log-scale intercept gives the Year 1 geometric mean.
 
 ```text
 Outcome = intercept + b2 × Year2 + b3 × Year3 + b4 × Year4 + error
 ```
 
-The earlier notebook used a mixed-effects regression. ZZZ Not sure the reader knows that the earlier notebook was ZZZ.  ZZZ What is a mixed effects model ZZZ
-A mixed-effects model includes a shared relationship for eligibility year and an athlete-specific intercept, which lets athletes start from different typical performance levels. In the revised OLS models, each year group has one fitted value for an event and scale. Because an athlete can contribute multiple seasons, we clustered the standard errors by athlete for the 95% confidence intervals. Clustering accounts for possible dependence in the uncertainty estimates. The coefficients describe differences between the observed eligibility-year groups and can reflect differences in which athletes competed in each year.
+An earlier version of the project used a mixed-effects regression. A mixed-effects model estimates an overall relationship while also allowing each athlete to have their own starting level, represented by an athlete-specific intercept. This report presents the revised OLS analysis instead: each eligibility year has one fitted value for an event and scale. Because athletes can contribute more than one season, we clustered standard errors by athlete when calculating the 95% confidence intervals. This adjusts the uncertainty estimates for repeated records from the same athlete. The OLS coefficients compare the observed eligibility-year groups; they do not isolate within-athlete improvement, and differences may partly reflect which athletes competed in each year.
 
-We report R²  to show how much variation eligibility year explains on each model’s fitted scale. For prediction, we trained on earlier seasons and tested on the next season, advancing one year at a time. ZZZ Not sure that prediction was a goal here.  ZZZ We compared both models with a baseline that predicts a returning athlete will repeat their most recent recorded season best. All three methods were scored on the same returning-athlete records using mean absolute error (MAE) in seconds or meters. We converted log-model predictions back to the original scale using a correction estimated from the training residuals.
+We report R² to show how much variation in the outcome is associated with eligibility year on each model’s fitted scale. Prediction was a secondary check, rather than the main goal of the study. For that check, we trained on earlier seasons and tested on the next available season, advancing one year at a time. We compared each regression with a simple baseline forecast: for a returning athlete, predict that their next season best will equal their most recent recorded season best. We scored all three approaches on the same returning-athlete records using mean absolute error (MAE), measured in seconds or meters. MAE is the average size of the prediction miss, ignoring whether a prediction was too high or too low; lower MAE means predictions were closer on average. We used it because it is expressed in the original event units and is straightforward to interpret. Log-model forecasts were converted back to the original scale with a correction estimated from the training residuals.
 
 ## Results
 
-ZZZ A paragraph here about what results you are going to give in this section ZZZ
-
-ZZZ Explain the reason for going through both the original scale and the log scale results for all events ZZZ
+This section presents the estimated differences between each eligibility year and Year 1, then summarizes model fit, the secondary prediction check, and the diagnostic findings. We show both original-scale and log-scale estimates for every event so readers can see the differences in familiar event units and as percentages. Comparing the two scales also shows whether the main pattern depends on the scale used to model performance.
 
 ### Eligibility-year coefficients
 
-[Table 5](#model-coefficients) shows each year’s estimated difference from Year 1 and the approximate 95% confidence interval for the Year 4 comparison. Negative differences mean faster race times, and positive differences mean longer jumps. Start with the Year 4 column to compare the size of the difference across events.  ZZZ Not sure about start with the Year 4 vs. 1 columnZZZ
+[Table 5](#model-coefficients) shows each year’s estimated difference from Year 1 and the approximate 95% confidence interval for the Year 4 comparison. Negative differences mean faster race times, and positive differences mean longer jumps. Year 1 is the reference group. Each coefficient is a comparison with Year 1; for example, the Year 4 estimate is the difference between the Year 4 and Year 1 groups. Negative race-time estimates mean faster times, while positive long-jump estimates mean farther jumps. The confidence intervals show the range of values reasonably consistent with the Year 4 estimate under the model.
 
 <a id="model-coefficients"></a>
 
@@ -161,17 +156,15 @@ ZZZ Explain the reason for going through both the original scale and the log sca
 | Long jump | Original scale | +0.134 m | +0.241 m | +0.296 m | +0.211 m to +0.382 m |
 | Long jump | Log scale | +2.44% | +4.35% | +5.29% | +3.73% to +6.87% |
 
-
-Both models estimated better season bests in each successive eligibility-year group across all four events. On the original scale, ZZZ estimated mean ZZZ Year 4 was about 0.58 seconds faster in 100H, 2.54 seconds faster in 400H, and 1.41 seconds faster in the 400 meters. Year 4 long jump marks were about 30 centimeters farther. On the log scale, the Year 4 differences were about 4.0%, 4.1%, and 2.5% faster in the three races and 5.3% farther in long jump. In the 400 meters, most of the estimated difference appeared by Year 3, with a smaller improvement from Year 3 to Year 4.
-ZZZ More explanation and interpretation of the output from this table. ZZZ
+Both models estimated better average season bests in the later eligibility-year groups across all four events. On the original scale, the Year 4 group’s estimated mean was about 0.58 seconds faster in the 100H, 2.54 seconds faster in the 400H, and 1.41 seconds faster in the 400m; its long-jump mean was about 0.30 meters farther. The log-scale estimates tell a similar story in proportional terms: about 4.0%, 4.1%, and 2.5% faster for the three races and 5.3% farther for long jump. The Year 4 confidence intervals do not cross zero, so each estimated Year 4 difference is distinct from zero at the approximate 95% level under this model. In the 400m, the estimated difference grows from Year 2 to Year 3 and changes less from Year 3 to Year 4. These comparisons describe different eligibility-year groups and should not be read as a guaranteed improvement for an individual athlete.
 
 ## Model Fit and Prediction Results
-We used the first year of eligibility as the starting point for comparing season-best performances across eligibility years. Table 5 shows the Year 1 estimates from both models. For example, in the 100-meter hurdles, the Year 1 estimate was 14.26 seconds in the original model and 14.23 seconds in the log model after converting it back to seconds. The original model describes differences in seconds or meters, while the log model lets us describe those differences as percentages.  ZZZ Why show readers both.  Need to explain to them why ZZZ
 
-We used R² to see how much of the variation in season-best performances each model explained. Across the four events, eligibility year explained about 4% to 8% of the variation. It explained the most for the 400-meter hurdles and the least for the 400 meters. This means athletes in the same eligibility year could still have very different season-best results.
+Table 6 summarizes the fitted Year 1 reference values and R² for both models. The Year 1 values provide a baseline for interpreting the differences in Table 5. We report both scales because the original-scale estimates are in seconds or meters, while the log-scale estimates describe proportional differences. The two models give similar Year 1 values and similar R² values, indicating that the choice of scale did not change the broad fit summary.
 
-We also tested how well the models predicted season bests in later seasons. As shown in Table 6, using a returning athlete’s most recent recorded season best gave the lowest average prediction error in all four events. For example, in the 400-meter hurdles, this method was off by about 1.49 seconds on average, while both regression models were off by about 2.42 seconds. For the returning athletes in our study, their own past performance predicted their next recorded season best more accurately than eligibility year alone.
-**Table 6. Year 1 fitted values and model R²**
+<a id="model-fit"></a>
+
+**Table 6. Year 1 fitted values and R² by event**
 
 | Event | Original-scale Year 1 mean | Log-scale Year 1 geometric mean | Original-scale R² | Log-scale R² |
 | --- | --- | --- | --- | --- |
@@ -180,15 +173,13 @@ We also tested how well the models predicted season bests in later seasons. As s
 | 400 meters | 56.07 s | 55.99 s | 0.041 | 0.041 |
 | Long jump | 5.70 m | 5.68 m | 0.060 | 0.061 |
 
-ZZZ Verify the numbering of the tables ZZZ
+Eligibility year explained about 4% to 8% of the variation across the four event models. It explained the most in the 400H (about 8%) and the least in the 400m (about 4%). Thus, athletes in the same eligibility year still had widely varying performances, and eligibility year alone offers limited information about an individual athlete’s mark.
 
-The most recent recorded season best had the lowest test MAE in all four events ([Table 7](#model-accuracy)). ZZZ Explain what MAE is and why you are using it ZZZ.  For example, in the 400H it missed by about 1.49 seconds on average, compared with about 2.42 seconds for either regression. The original and log models gave nearly identical prediction errors in each event. For returning athletes in this sample, their own earlier results predicted their next recorded season best more accurately than eligibility year alone.
+The prediction check asks a separate practical question: how close were forecasts for returning athletes’ next recorded season best? Table 7 reports mean absolute error (MAE), the average absolute distance between a forecast and the actual next mark. For example, the 400H regression forecasts missed by about 2.42 seconds on average, while the forecast using each athlete’s most recent result missed by about 1.49 seconds. The last-result baseline had the lowest MAE in all four events. This is prediction error on held-out later-season records, not the in-sample error used to fit the regressions. The original- and log-scale regressions had nearly identical MAEs in each event.
 
-
-ZZZ Is the table below prediction error or just model error.    ZZZ
 <a id="model-accuracy"></a>
 
-**Table 7. Later-season mean absolute prediction error among returning athletes**
+**Table 7. Later-season mean absolute prediction error (MAE) among returning athletes**
 
 | Event | Test records | Original-scale OLS | Log-scale OLS | Most recent recorded result |
 | --- | --- | --- | --- | --- |
@@ -199,15 +190,17 @@ ZZZ Is the table below prediction error or just model error.    ZZZ
 
 ### Diagnostic findings that affected interpretation
 
-ZZZ Need more explanation of this paragraph.  What diagnostics were used.  What did they tell you. ZZZ
-The 400H regressions still missed several unusually slow marks, and the log transformation left a visible upper tail. The long jump log model had larger departures in the lower tail than the original-scale model. After excluding the extreme 100H record, the Year 4 estimate still indicated faster times. A second check flagging unusually large residuals across all four events also preserved the direction of every Year 4 estimate. The [appendix](#appendix) contains the plots, criteria, and numerical comparisons.
+We checked three residual plots for each model. The residuals-versus-fitted plot helps reveal systematic misses or patterns the model does not capture. The normal Q–Q plot checks whether residuals follow the approximate distribution assumed for the model; departures at the ends suggest unusually large misses. The spread-versus-fitted plot compares the size of residuals across fitted values and helps identify changing error spread. Together, these checks showed that the models were useful summaries of group differences but did not capture every athlete’s performance equally well.
+
+The 400H models had several unusually slow results, visible as a long upper tail in the residual plots; logging reduced but did not remove that tail. The long-jump log model showed a more pronounced lower tail than the original-scale model, meaning some observed jumps were much shorter than fitted. The 400m plots showed milder tail departures. For the 100H, the main fits already set aside the unusually slow 2024 result described in Methods; additional screening of unusually large residuals left the direction of the Year 4 estimate unchanged. Across all four events, the residual-based sensitivity refit preserved the direction of every Year 4 estimate, though some estimates became slightly smaller. The appendix gives the plots and numerical comparisons. These diagnostics do not prove the models are correct; they show where model assumptions and predictions are less reliable.
 
 ## Conclusion
 
-We collected women’s outdoor track and field results for four events from 20 universities, selected each athlete’s best recorded mark per event and season, and summarized those marks by reported class. We then fit original-scale and log-scale OLS regressions to estimate differences by outdoor eligibility year and tested both on later seasons.
+We assembled women’s outdoor track and field results from TFRRS for four events at 20 selected universities across the ACC, Big Ten, Big 12, and SEC from 2016 through 2026. We selected the best valid recorded race or jump for each athlete, event, and season, summarized those marks by reported class, and prepared separate analysis data using outdoor eligibility year. We then fit original-scale and log-scale OLS models, compared each Year 2–4 group with Year 1, checked residual plots and sensitivity to unusually large residuals, and ran a secondary forecast check on later seasons.
 
-Year 4 marks were faster or farther than Year 1 marks in all four events, and the direction held after screening unusually large residuals. Eligibility year explained a modest share of performance variation. A returning athlete’s most recent recorded mark predicted their next season better than either regression. These are group-level associations. Uneven meet coverage, the selected universities, and unresolved eligibility and identity checks limit how precisely we can interpret the differences or apply them to other athletes.
-ZZZ More in this section.  Summarize the full process and conclusions.  How would you use these results as a coach.  Explain the importance of these results to your reader. ZZZ
+The later eligibility-year groups had better estimated season bests in all four events. The Year 4 group was estimated to be about 0.58 seconds faster in the 100H, 2.54 seconds faster in the 400H, and 1.41 seconds faster in the 400m, with long-jump marks about 0.30 meters farther than the Year 1 group. The pattern remained in the residual-screening checks and was similar on the original and log scales. However, eligibility year explained only a modest share of performance variation, and athletes’ most recent recorded results predicted their next season better than eligibility year alone.
+
+A coach could use these findings as broad context for setting expectations across eligibility years, while relying more heavily on each athlete’s event history, current training, health, and goals when making individual plans. The estimates do not show that eligibility itself causes improvement, and they should not be used as performance targets for a particular athlete. Uneven meet coverage, sparse 2020 records, the selected universities, missing source details, and incomplete athlete-identity and eligibility checks limit how precisely the results can be generalized. The main value of the analysis is that it documents patterns in a defined group of programs and shows both what eligibility-year averages can tell us and how much individual variation remains.
 
 <a id="appendix"></a>
 
